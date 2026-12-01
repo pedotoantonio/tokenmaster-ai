@@ -1,0 +1,11 @@
+{
+  "id": "model-router",
+  "number": 7,
+  "name": "Intelligent Model Router",
+  "version": "1.0.0",
+  "priority": 70,
+  "events": [
+    "UserPromptSubmit"
+  ],
+  "description": "Deterministic task classification; recommends Haiku/Sonnet/Opus and ships matching subagents."
+}

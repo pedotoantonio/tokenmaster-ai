@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(e){}</script>
+<title>TokenMaster</title>
+<style>
+:root{
+  color-scheme:light dark;
+  &:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+  &:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+  --paper:light-dark(#f5f5f7,#161617); --sheet:light-dark(#ffffff,#1f1f21); --ink:light-dark(#1d1d1f,#f5f5f7);
+  --quiet:light-dark(#6e6e73,#a1a1a6); --line:light-dark(#d9d9de,#38383b); --kept:light-dark(#0a7f6f,#4fd1bd);
+  --spent:light-dark(#b9bcc4,#55565c); --alert:light-dark(#b3261e,#ff8a80); --note:light-dark(#8a5a00,#f2c46d);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font:15px/1.5 var(--font);background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;display:grid;grid-template-columns:13.5rem minmax(0,1fr);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--kept);outline-offset:2px;border-radius:4px}
+.rail{padding:1.6rem 1rem;border-inline-end:1px solid var(--line);position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
+.brand{font-size:1.2rem;font-weight:650;letter-spacing:-.02em;margin:0 .6rem 1.4rem}
+.brand small{display:block;font-size:.8rem;font-weight:400;color:var(--quiet);letter-spacing:0}
+.rail nav{display:grid;gap:.1rem}
+.rail a{display:block;padding:.42rem .6rem;border-radius:.5rem;text-decoration:none;color:var(--quiet)}
+.rail a[aria-current="page"]{background:var(--sheet);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.rail a:hover{color:var(--ink)}
+main{padding:1.6rem clamp(1rem,3vw,2.6rem) 4rem;max-width:72rem}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;margin-bottom:1.8rem}
+.bar label{display:grid;gap:.15rem;font-size:.8rem;color:var(--quiet)}
+select,button,input{font:inherit;color:inherit}
+select,button{background:var(--sheet);border:1px solid var(--line);border-radius:.5rem;padding:.38rem .7rem}
+button{cursor:pointer}
+button:hover{border-color:var(--quiet)}
+button.danger{color:var(--alert)}
+h1{font-size:1.9rem;line-height:1.15;letter-spacing:-.025em;font-weight:650;margin:0 0 .3rem}
+h2{font-size:1.1rem;font-weight:600;margin:2.2rem 0 .7rem;letter-spacing:-.01em}
+p.lede{color:var(--quiet);max-width:62ch;margin:0 0 1.4rem}
+section[hidden]{display:none}
+/* the ledger: one proportional bar that is the whole point of the product */
+.ledger{margin:1.2rem 0 .4rem}
+.ledger .track{display:flex;height:2.6rem;border-radius:.5rem;overflow:hidden;background:var(--spent)}
+.ledger .kept{background:var(--kept);min-width:0;transition:flex-basis .5s ease}
+.ledger .legend{display:flex;flex-wrap:wrap;gap:.4rem 2rem;margin-top:.7rem}
+.ledger .legend div{display:grid}
+.ledger b{font-size:1.5rem;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ledger span{color:var(--quiet);font-size:.85rem}
+.swatch{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-inline-end:.4rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0;border-block:1px solid var(--line);margin:1.4rem 0}
+.facts div{padding:.8rem .9rem .8rem 0}
+.facts dt{color:var(--quiet);font-size:.82rem}
+.facts dd{margin:0;font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tag{font-size:.74rem;border:1px solid var(--line);border-radius:1rem;padding:.05rem .5rem;color:var(--quiet);white-space:nowrap}
+.tag.real{color:var(--ink)} .tag.est{color:var(--kept);border-color:currentColor} .tag.na{color:var(--note);border-color:currentColor}
+.table-wrap{overflow:auto;max-block-size:min(32rem,75vh);container-type:inline-size;background:var(--sheet);border:1px solid var(--line);border-radius:.6rem}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:start;padding:.6rem .8rem;color:var(--quiet);font-size:.85rem}
+th,td{text-align:start;padding:.5rem .8rem;border-block-end:1px solid var(--line);vertical-align:top}
+tbody tr:last-child>*{border-block-end:0}
+thead th{position:sticky;inset-block-start:0;background:var(--sheet);font-weight:600;font-size:.82rem;color:var(--quiet);z-index:1}
+tbody th{font-weight:600}
+td.num,th.num{text-align:end}
+@container (width < 34rem){
+  table,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{padding:.5rem 0;border-block-end:1px solid var(--line)}
+  th,td{border:0;padding:.15rem .8rem}
+  td.num{text-align:start}
+  td[data-label]::before{content:attr(data-label) ": ";color:var(--quiet)}
+}
+.chart{background:var(--sheet);border:1px solid var(--line);border-radius:.6rem;padding:.9rem}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--quiet);font-size:11px;font-family:var(--font)}
+.empty{color:var(--quiet);padding:1.2rem;border:1px dashed var(--line);border-radius:.6rem}
+.switch{display:inline-flex;align-items:center;gap:.5rem}
+.switch input{inline-size:1.1rem;block-size:1.1rem;accent-color:var(--kept)}
+pre{background:var(--sheet);border:1px solid var(--line);border-radius:.6rem;padding:.8rem;overflow:auto;font:12.5px/1.5 ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;max-height:28rem;white-space:pre-wrap}
+.ok{color:var(--kept)} .bad{color:var(--alert)} .warn{color:var(--note)}
+#toast{position:fixed;inset-block-end:1.2rem;inset-inline-end:1.2rem;background:var(--ink);color:var(--paper);padding:.6rem .9rem;border-radius:.5rem;max-width:26rem}
+#toast:empty{display:none}
+dialog{border:1px solid var(--line);border-radius:.8rem;background:var(--sheet);color:var(--ink);padding:1.4rem;max-width:26rem}
+dialog h1{font-size:1.15rem;margin-bottom:.5rem}
+dialog form{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0 / .35);overflow:hidden;overscroll-behavior:contain}
+fieldset{border:0;padding:0;margin:0 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+legend{padding:0;margin-bottom:.4rem;font-weight:600}
+@media (max-width:52rem){
+  body{grid-template-columns:1fr}
+  .rail{position:static;height:auto;border-inline-end:0;border-block-end:1px solid var(--line);padding:1rem}
+  .rail nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow:auto}
+  .brand{margin-bottom:.7rem}
+}
+@media (prefers-reduced-motion:reduce){.ledger .kept{transition:none}}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <p class="brand">TokenMaster <small id="ver"></small></p>
+  <nav aria-label="Sections" id="nav"></nav>
+</aside>
+<main>
+  <div class="bar">
+    <label><span data-t="project"></span><select id="project"></select></label>
+    <label><span data-t="period"></span><select id="days"><option value="1">24 h</option><option value="7">7</option><option value="30" selected>30</option><option value="90">90</option></select></label>
+    <label><span data-t="mode"></span><select id="mode"></select></label>
+    <label><span data-t="language"></span><select id="lang"><option value="en">English</option><option value="it">Italiano</option></select></label>
+  </div>
+
+  <section id="overview">
+    <h1 data-t="ov_title"></h1><p class="lede" data-t="ov_lede"></p>
+    <div class="ledger" id="ledger"></div>
+    <dl class="facts" id="facts"></dl>
+    <h2 data-t="by_module"></h2><div id="by_module"></div>
+    <h2 data-t="savings_chart"></h2><div id="savings_chart"></div>
+  </section>
+
+  <section id="usage" hidden>
+    <h1 data-t="us_title"></h1><p class="lede" data-t="us_lede"></p>
+    <div class="bar"><label><span data-t="group"></span><select id="group"><option value="day" data-t="daily"></option><option value="week" data-t="weekly"></option><option value="month" data-t="monthly"></option></select></label></div>
+    <div id="usage_chart"></div>
+    <h2 data-t="by_model"></h2><div id="by_model"></div>
+  </section>
+
+  <section id="modules" hidden>
+    <h1 data-t="mo_title"></h1><p class="lede" data-t="mo_lede"></p>
+    <div id="module_list"></div>
+    <h2 data-t="adaptive"></h2><p class="lede" data-t="adaptive_lede"></p><div id="adaptive_tbl"></div>
+  </section>
+
+  <section id="memory" hidden>
+    <h1 data-t="me_title"></h1><p class="lede" data-t="me_lede"></p><div id="memory_tbl"></div>
+  </section>
+
+  <section id="index" hidden>
+    <h1 data-t="ix_title"></h1><p class="lede" data-t="ix_lede"></p>
+    <dl class="facts" id="ix_facts"></dl>
+    <button id="ix_build" data-t="ix_build"></button> <button id="ix_full" data-t="ix_full"></button>
+  </section>
+
+  <section id="benchmark" hidden>
+    <h1 data-t="be_title"></h1><p class="lede" data-t="be_lede"></p><div id="bench"></div>
+  </section>
+
+  <section id="diagnostics" hidden>
+    <h1 data-t="di_title"></h1><p class="lede" data-t="di_lede"></p>
+    <button id="run_doctor" data-t="run_doctor"></button><div id="doctor" style="margin-top:1rem"></div>
+    <h2 data-t="logs"></h2><pre id="logs"></pre>
+  </section>
+
+  <section id="updates" hidden>
+    <h1 data-t="up_title"></h1><p class="lede" data-t="up_lede"></p>
+    <dl class="facts" id="up_facts"></dl><h2 data-t="changelog"></h2><pre id="changelog"></pre>
+  </section>
+
+  <section id="report" hidden>
+    <h1 data-t="re_title"></h1><p class="lede" data-t="re_lede"></p>
+    <button id="copy_report" data-t="copy_report"></button> <button id="save_report" data-t="save_report"></button>
+    <pre id="report_md" style="margin-top:1rem"></pre>
+  </section>
+
+  <section id="settings" hidden>
+    <h1 data-t="se_title"></h1>
+    <fieldset id="scheme"><legend data-t="appearance"></legend>
+      <label class="switch"><input type="radio" name="scheme" value="light dark"><span id="sys_label"></span></label>
+      <label class="switch"><input type="radio" name="scheme" value="light"><span data-t="light"></span></label>
+      <label class="switch"><input type="radio" name="scheme" value="dark"><span data-t="dark"></span></label>
+    </fieldset>
+    <p class="lede" data-t="se_note"></p>
+  </section>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm_title">
+  <h1 id="confirm_title"></h1><p id="confirm_text"></p>
+  <form method="dialog"><button value="cancel" autofocus data-t="cancel"></button><button value="ok" class="danger" id="confirm_ok"></button></form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const TOKEN = new URLSearchParams(location.search).get("t") || "";
+const T = {
+en:{project:"Project",period:"Days",mode:"Mode",language:"Language",overview:"Overview",usage:"Usage",modules:"Modules",memory:"Memory",index:"Code index",benchmark:"Benchmark",diagnostics:"Diagnostics",updates:"Updates",report:"Report",settings:"Settings",
+ov_title:"What stayed out of the context",ov_lede:"Tool output TokenMaster processed in this period, split into what reached the model and what was kept out. Estimates use about 4 characters per token.",
+kept:"kept out (estimated)",delivered:"delivered to the model",processed:"processed",net:"net of what TokenMaster adds",real_in:"Fresh input, real",real_out:"Output, real",cache_r:"Cache read, real",sessions:"Sessions",tools:"Tool calls",opt:"Optimizations",quota:"Share of plan limits",quota_na:"not exposed locally",ctx:"Context window now",
+by_module:"By module",savings_chart:"Kept out per day",module:"Module",events:"Events",saved:"Saved",pct:"Saved %",
+us_title:"Real usage",us_lede:"Token counts written by Claude Code in the session transcripts of this project. These are measurements, not estimates.",group:"Group by",daily:"Day",weekly:"Week",monthly:"Month",by_model:"By model",model:"Model",input:"Input",output:"Output",cache_w:"Cache write",turns:"Turns",
+mo_title:"Modules",mo_lede:"Each module can be switched off for this project. The security guardian is always on.",enabled:"On",adaptive:"What the adaptive engine learned",adaptive_lede:"Per command family: measured yield and current decision. It only acts in auto mode.",family:"Family",samples:"Samples",state:"State",recov:"Recoveries",
+me_title:"Project memory",me_lede:"Facts stored for this project. Deleting is permanent.",kind:"Kind",title:"Title",content:"Content",updated:"Updated",del:"Delete",del_title:"Delete this memory entry?",del_text:"It cannot be restored.",
+ix_title:"Code index",ix_lede:"Symbols and text of the project's source files, kept current by content hash.",files:"Files",symbols:"Symbols",langs:"Languages",ix_build:"Refresh index",ix_full:"Rebuild from scratch",ix_done:"Index refreshed",
+be_title:"Benchmark",be_lede:"Last offline run (tm benchmark --save). Synthetic corpus, no API calls. Every mode must pass the quality gate: no essential line lost.",before:"Before",after:"After",gate:"Quality gate",be_none:"No saved run yet. Run: tm benchmark --save",hook:"Hook",median:"Median ms",
+di_title:"Diagnostics",di_lede:"The same checks as tm doctor, including a real hook round trip.",run_doctor:"Run checks",logs:"Log",no_logs:"The log is empty.",
+up_title:"Updates",up_lede:"Updates are never applied automatically.",version:"Installed version",integrity:"File integrity",intact:"all files match the manifest",changed:"files differ",how:"Update command",changelog:"Changelog",
+re_title:"Report",re_lede:"Markdown report for the selected project and period.",copy_report:"Copy",save_report:"Download",copied:"Copied",
+se_title:"Settings",appearance:"Appearance",system:"System",light:"Light",dark:"Dark",currently_light:"currently light",currently_dark:"currently dark",se_note:"Mode and modules are saved in the TokenMaster configuration of the selected project. This page makes no AI calls and loads nothing from the network.",
+cancel:"Cancel",no_data:"Nothing recorded for this period yet.",no_project:"No project has TokenMaster data yet. Use Claude Code with the plugin enabled, then reload.",mode_saved:"Mode saved",saved_ok:"Saved",failed:"Request failed",na:"n/a"},
+it:{project:"Progetto",period:"Giorni",mode:"Modalità",language:"Lingua",overview:"Panoramica",usage:"Consumi",modules:"Moduli",memory:"Memoria",index:"Indice codice",benchmark:"Benchmark",diagnostics:"Diagnostica",updates:"Aggiornamenti",report:"Report",settings:"Impostazioni",
+ov_title:"Cosa è rimasto fuori dal contesto",ov_lede:"Output degli strumenti elaborato da TokenMaster nel periodo, diviso tra ciò che è arrivato al modello e ciò che è stato escluso. Le stime usano circa 4 caratteri per token.",
+kept:"escluso (stimato)",delivered:"consegnato al modello",processed:"elaborato",net:"al netto di ciò che TokenMaster aggiunge",real_in:"Input nuovo, reale",real_out:"Output, reale",cache_r:"Lettura cache, reale",sessions:"Sessioni",tools:"Chiamate strumenti",opt:"Ottimizzazioni",quota:"Quota del piano",quota_na:"non disponibile in locale",ctx:"Finestra di contesto ora",
+by_module:"Per modulo",savings_chart:"Escluso per giorno",module:"Modulo",events:"Eventi",saved:"Risparmiati",pct:"Risparmio %",
+us_title:"Consumi reali",us_lede:"Conteggi dei token scritti da Claude Code nelle trascrizioni di questo progetto. Sono misure, non stime.",group:"Raggruppa per",daily:"Giorno",weekly:"Settimana",monthly:"Mese",by_model:"Per modello",model:"Modello",input:"Input",output:"Output",cache_w:"Scrittura cache",turns:"Turni",
+mo_title:"Moduli",mo_lede:"Ogni modulo può essere disattivato per questo progetto. Il guardian di sicurezza è sempre attivo.",enabled:"Attivo",adaptive:"Cosa ha imparato il motore adattivo",adaptive_lede:"Per famiglia di comandi: resa misurata e decisione corrente. Agisce solo in modalità auto.",family:"Famiglia",samples:"Campioni",state:"Stato",recov:"Recuperi",
+me_title:"Memoria del progetto",me_lede:"Fatti salvati per questo progetto. L'eliminazione è definitiva.",kind:"Tipo",title:"Titolo",content:"Contenuto",updated:"Aggiornato",del:"Elimina",del_title:"Eliminare questa voce di memoria?",del_text:"Non potrà essere ripristinata.",
+ix_title:"Indice del codice",ix_lede:"Simboli e testo dei sorgenti del progetto, aggiornati in base all'hash del contenuto.",files:"File",symbols:"Simboli",langs:"Linguaggi",ix_build:"Aggiorna indice",ix_full:"Ricostruisci da zero",ix_done:"Indice aggiornato",
+be_title:"Benchmark",be_lede:"Ultima esecuzione offline (tm benchmark --save). Corpus sintetico, nessuna chiamata API. Ogni modalità deve superare il controllo di qualità: nessuna riga essenziale persa.",before:"Prima",after:"Dopo",gate:"Controllo qualità",be_none:"Nessuna esecuzione salvata. Esegui: tm benchmark --save",hook:"Hook",median:"Mediana ms",
+di_title:"Diagnostica",di_lede:"Gli stessi controlli di tm doctor, incluso un ciclo reale degli hook.",run_doctor:"Esegui controlli",logs:"Log",no_logs:"Il log è vuoto.",
+up_title:"Aggiornamenti",up_lede:"Gli aggiornamenti non vengono mai applicati automaticamente.",version:"Versione installata",integrity:"Integrità dei file",intact:"tutti i file corrispondono al manifest",changed:"file diversi",how:"Comando di aggiornamento",changelog:"Changelog",
+re_title:"Report",re_lede:"Report Markdown per il progetto e il periodo selezionati.",copy_report:"Copia",save_report:"Scarica",copied:"Copiato",
+se_title:"Impostazioni",appearance:"Aspetto",system:"Sistema",light:"Chiaro",dark:"Scuro",currently_light:"ora chiaro",currently_dark:"ora scuro",se_note:"Modalità e moduli vengono salvati nella configurazione TokenMaster del progetto selezionato. Questa pagina non effettua chiamate AI e non carica nulla dalla rete.",
+cancel:"Annulla",no_data:"Nessun dato registrato per questo periodo.",no_project:"Nessun progetto ha ancora dati TokenMaster. Usa Claude Code con il plugin attivo, poi ricarica.",mode_saved:"Modalità salvata",saved_ok:"Salvato",failed:"Richiesta non riuscita",na:"n/d"}};
+const SECTIONS = ["overview","usage","modules","memory","index","benchmark","diagnostics","updates","report","settings"];
+let lang = "en", data = null, timer = null;
+try { lang = localStorage.getItem("tm-lang") || (navigator.language || "en").slice(0,2); } catch(e) {}
+if (!T[lang]) lang = "en";
+const $ = id => document.getElementById(id);
+const t = k => T[lang][k] ?? T.en[k] ?? k;
+const el = (tag, props = {}, kids = []) => { const n = document.createElement(tag); for (const [k,v] of Object.entries(props)) { if (k === "text") n.textContent = v; else if (k === "class") n.className = v; else n.setAttribute(k, v); } for (const c of [].concat(kids)) if (c) n.append(c); return n; };
+const fmt = n => { n = Number(n || 0); const a = Math.abs(n); return a >= 1e6 ? (n/1e6).toFixed(1) + "M" : a >= 1e4 ? (n/1e3).toFixed(1) + "k" : n.toLocaleString(lang); };
+const toast = m => { $("toast").textContent = m; clearTimeout(toast.h); toast.h = setTimeout(() => $("toast").textContent = "", 3200); };
+async function api(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: Object.assign({ "X-TM-Token": TOKEN }, body ? { "Content-Type": "application/json" } : {}), body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({ error: r.statusText }));
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+}
+function table(caption, cols, rows) {
+  if (!rows.length) return el("p", { class: "empty", text: t("no_data") });
+  const id = "cap" + Math.random().toString(36).slice(2, 8);
+  const head = el("tr", {}, cols.map(c => el("th", { class: c.num ? "num" : "", scope: "col", text: c.label })));
+  const body = rows.map(r => el("tr", {}, cols.map((c, i) => { const v = c.get(r); const cell = el(i === 0 ? "th" : "td", Object.assign({ class: c.num ? "num" : "" }, i === 0 ? { scope: "row" } : { "data-label": c.label })); if (v instanceof Node) cell.append(v); else cell.textContent = v ?? ""; return cell; })));
+  return el("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-labelledby": id }, el("table", {}, [el("caption", { id, text: caption }), el("thead", {}, head), el("tbody", {}, body)]));
+}
+function bars(series, keys, colors, label) {
+  if (!series.length) return el("p", { class: "empty", text: t("no_data") });
+  const W = 720, H = 200, pad = 28, max = Math.max(1, ...series.map(s => keys.reduce((a, k) => a + (s[k] || 0), 0)));
+  const bw = Math.max(3, Math.min(46, (W - pad * 2) / series.length - 4));
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", label);
+  const mk = (tag, a, txt) => { const n = document.createElementNS(ns, tag); for (const [k,v] of Object.entries(a)) n.setAttribute(k, v); if (txt != null) n.textContent = txt; return n; };
+  svg.append(mk("line", { x1: pad, x2: W - 4, y1: H - 22, y2: H - 22, stroke: "var(--line)" }), mk("text", { x: 2, y: 12 }, fmt(max)));
+  series.forEach((s, i) => {
+    const x = pad + i * ((W - pad * 2) / series.length) + 2; let y = H - 22;
+    keys.forEach((k, j) => { const h = (s[k] || 0) / max * (H - 44); y -= h; const r = mk("rect", { x, y, width: bw, height: Math.max(0, h), fill: colors[j], rx: 2 }); r.append(mk("title", {}, `${s.label}: ${k} ${fmt(s[k])}`)); svg.append(r); });
+    if (series.length <= 16 || i % Math.ceil(series.length / 12) === 0) svg.append(mk("text", { x, y: H - 6 }, s.label.slice(5)));
+  });
+  return el("div", { class: "chart" }, svg);
+}
+function group(days, mode) {
+  const out = {};
+  for (const [d, v] of Object.entries(days)) {
+    let key = d;
+    if (mode === "month") key = d.slice(0, 7) + "-01";
+    if (mode === "week") { const dt = new Date(d + "T00:00:00Z"); dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7)); key = dt.toISOString().slice(0, 10); }
+    const o = out[key] ??= { label: key };
+    for (const [k, n] of Object.entries(v)) o[k] = (o[k] || 0) + n;
+  }
+  return Object.values(out).sort((a, b) => a.label.localeCompare(b.label));
+}
+function facts(node, items) { node.replaceChildren(...items.map(([k, v, tag]) => el("div", {}, [el("dt", {}, [document.createTextNode(k + " "), tag ? el("span", { class: "tag " + tag, text: { real: "real", est: "est.", na: t("na") }[tag] }) : null]), el("dd", { text: v })]))); }
+
+function render() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(n => n.textContent = t(n.dataset.t));
+  $("nav").replaceChildren(...SECTIONS.map(s => el("a", Object.assign({ href: "#" + s, text: t(s) }, current() === s ? { "aria-current": "page" } : {}))));
+  SECTIONS.forEach(s => $(s).hidden = s !== current());
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  $("sys_label").textContent = `${t("system")} (${t(dark ? "currently_dark" : "currently_light")})`;
+  const meta = document.querySelector('meta[name="color-scheme"]').content;
+  document.querySelectorAll('input[name="scheme"]').forEach(i => i.checked = i.value === meta);
+  if (!data) return;
+  const e = data.estimated, r = data.real, st = data.status, total = r.total || {};
+  const share = e.orig ? Math.max(0, e.saved) / e.orig * 100 : 0;
+  $("ledger").replaceChildren(
+    el("div", { class: "track", role: "img", "aria-label": `${share.toFixed(0)}% ${t("kept")}` }, el("div", { class: "kept", style: `flex:0 0 ${share}%` })),
+    el("div", { class: "legend" }, [
+      el("div", {}, [el("b", { text: "~" + fmt(Math.max(0, e.saved)) }), el("span", {}, [el("i", { class: "swatch", style: "background:var(--kept)" }), document.createTextNode(`${t("kept")} · ${share.toFixed(0)}%`)])]),
+      el("div", {}, [el("b", { text: "~" + fmt(e.delivered) }), el("span", {}, [el("i", { class: "swatch", style: "background:var(--spent)" }), document.createTextNode(t("delivered"))])]),
+      el("div", {}, [el("b", { text: "~" + fmt(e.net_saved) }), el("span", { text: t("net") })])]));
+  const cx = st.context || {};
+  facts($("facts"), [
+    [t("real_in"), r.available ? fmt((total.input_tokens || 0) + (total.cache_creation_input_tokens || 0)) : t("na"), r.available ? "real" : "na"],
+    [t("real_out"), r.available ? fmt(total.output_tokens) : t("na"), r.available ? "real" : "na"],
+    [t("cache_r"), r.available ? fmt(total.cache_read_input_tokens) : t("na"), r.available ? "real" : "na"],
+    [t("sessions"), fmt(r.sessions), "real"], [t("tools"), fmt(r.tools), "real"], [t("opt"), fmt(e.events), "est"],
+    [t("ctx"), cx.used_pct != null ? cx.used_pct + "%" : t("na"), cx.used_pct != null ? "real" : "na"], [t("quota"), t("quota_na"), "na"]]);
+  $("by_module").replaceChildren(table(t("by_module"), [
+    { label: t("module"), get: x => x[0] }, { label: t("processed"), num: 1, get: x => fmt(x[1].orig) }, { label: t("saved"), num: 1, get: x => fmt(x[1].saved) },
+    { label: t("pct"), num: 1, get: x => (x[1].orig ? (x[1].saved / x[1].orig * 100).toFixed(1) : "0") + "%" }, { label: t("events"), num: 1, get: x => x[1].events }],
+    Object.entries(e.modules).sort((a, b) => b[1].saved - a[1].saved)));
+  $("savings_chart").replaceChildren(bars(group(e.days, "day").map(d => ({ label: d.label, saved: Math.max(0, d.saved) })), ["saved"], ["var(--kept)"], t("savings_chart")));
+  $("usage_chart").replaceChildren(bars(group(r.days || {}, $("group").value).map(d => ({ label: d.label, output: d.output_tokens, input: (d.input_tokens || 0) + (d.cache_creation_input_tokens || 0) })), ["input", "output"], ["var(--spent)", "var(--ink)"], t("us_title")));
+  $("by_model").replaceChildren(table(t("by_model"), [
+    { label: t("model"), get: x => x[0] }, { label: t("input"), num: 1, get: x => fmt(x[1].input_tokens) }, { label: t("output"), num: 1, get: x => fmt(x[1].output_tokens) },
+    { label: t("cache_w"), num: 1, get: x => fmt(x[1].cache_creation_input_tokens) }, { label: t("cache_r"), num: 1, get: x => fmt(x[1].cache_read_input_tokens) }, { label: t("turns"), num: 1, get: x => fmt(x[1].turns) }],
+    Object.entries(r.models || {}).sort((a, b) => b[1].output_tokens - a[1].output_tokens)));
+  $("module_list").replaceChildren(table(t("mo_title"), [
+    { label: t("module"), get: m => `${String(m.number).padStart(2, "0")}  ${m.name}` }, { label: t("content"), get: m => m.description },
+    { label: t("enabled"), get: m => { const i = el("input", Object.assign({ type: "checkbox", "aria-label": m.name }, m.enabled ? { checked: "" } : {}, m.id === "security-guardian" ? { disabled: "" } : {})); i.addEventListener("change", () => post("/api/module", { id: m.id, enabled: i.checked })); return el("label", { class: "switch" }, i); } }], data.modules));
+  $("adaptive_tbl").replaceChildren(table(t("adaptive"), [
+    { label: t("module"), get: a => a.module }, { label: t("family"), get: a => a.family }, { label: t("samples"), num: 1, get: a => a.n },
+    { label: t("pct"), num: 1, get: a => a.saving_pct + "%" }, { label: t("recov"), num: 1, get: a => a.recoveries }, { label: t("state"), get: a => a.state + (a.level_delta ? ` (${a.level_delta})` : "") }], data.adaptive));
+  facts($("ix_facts"), [[t("files"), fmt(st.index.files)], [t("symbols"), fmt(st.index.symbols)], [t("langs"), st.index.langs.map(l => `${l[0]} ${l[1]}`).join(", ") || t("na")]]);
+  $("mode").value = st.mode;
+}
+const current = () => SECTIONS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+async function post(path, body) { try { await api(path, Object.assign({ project: $("project").value }, body)); toast(t("saved_ok")); await load(); } catch (e) { toast(t("failed") + ": " + e.message); } }
+async function load() {
+  if (!$("project").value) return render();
+  try { data = await api(`/api/overview?project=${encodeURIComponent($("project").value)}&days=${$("days").value}`); } catch (e) { toast(t("failed") + ": " + e.message); }
+  render(); extras();
+}
+async function extras() {
+  const s = current(), p = encodeURIComponent($("project").value);
+  try {
+    if (s === "memory") {
+      const m = await api(`/api/memory?project=${p}`);
+      $("memory_tbl").replaceChildren(table(t("me_title"), [
+        { label: t("title"), get: x => x.title }, { label: t("kind"), get: x => x.kind }, { label: t("content"), get: x => x.content.slice(0, 260) },
+        { label: t("updated"), get: x => new Date(x.updated * 1000).toLocaleDateString(lang) },
+        { label: t("del"), get: x => { const b = el("button", { class: "danger", text: t("del") }); b.addEventListener("click", () => confirmThen(t("del_title"), t("del_text"), t("del"), () => post("/api/memory/delete", { id: x.id }))); return b; } }], m.entries));
+    } else if (s === "benchmark") {
+      const b = await api("/api/benchmark");
+      if (b.missing) $("bench").replaceChildren(el("p", { class: "empty", text: t("be_none") }));
+      else $("bench").replaceChildren(
+        table(`${b.generated} · Python ${b.python}`, [{ label: t("mode"), get: x => x[0] }, { label: t("before"), num: 1, get: x => fmt(x[1].orig) }, { label: t("after"), num: 1, get: x => fmt(x[1].opt) }, { label: t("pct"), num: 1, get: x => x[1].saved_pct + "%" }, { label: t("gate"), get: x => el("span", { class: x[1].quality_gate === "PASS" ? "ok" : "bad", text: x[1].quality_gate }) }], Object.entries(b.filters)),
+        el("h2", { text: t("hook") }), table(t("hook"), [{ label: t("hook"), get: x => x[0] }, { label: t("median"), num: 1, get: x => x[1].median_ms }], Object.entries(b.hook_overhead)));
+    } else if (s === "diagnostics") {
+      const l = await api("/api/logs"); $("logs").textContent = l.lines.join("\n") || t("no_logs");
+    } else if (s === "updates") {
+      const u = await api("/api/update");
+      facts($("up_facts"), [[t("version"), u.version], [t("integrity"), u.integrity.length ? `${u.integrity.length} ${t("changed")}` : t("intact")], [t("how"), u.how]]);
+      $("changelog").textContent = u.changelog;
+    } else if (s === "report") {
+      $("report_md").textContent = (await api(`/api/report?project=${p}&days=${$("days").value}`)).markdown;
+    }
+  } catch (e) { toast(t("failed") + ": " + e.message); }
+}
+function confirmThen(title, text, okLabel, fn) {
+  const d = $("confirm"); $("confirm_title").textContent = title; $("confirm_text").textContent = text; $("confirm_ok").textContent = okLabel;
+  d.addEventListener("close", function once() { d.removeEventListener("close", once); const v = d.returnValue; d.returnValue = ""; if (v === "ok") fn(); });
+  d.showModal();
+}
+async function boot() {
+  $("lang").value = lang;
+  try {
+    const p = await api("/api/projects");
+    $("ver").textContent = p.version;
+    $("project").replaceChildren(...p.projects.map(x => el("option", { value: x.id, text: x.name, title: x.path })));
+    $("mode").replaceChildren(...p.modes.map(m => el("option", { value: m, text: m })));
+    if (!p.projects.length) { $("overview").append(el("p", { class: "empty", text: t("no_project") })); }
+  } catch (e) { toast(t("failed") + ": " + e.message); }
+  await load();
+  timer = setInterval(() => { if (!document.hidden && ["overview", "usage", "modules"].includes(current())) load(); }, 5000);
+}
+addEventListener("hashchange", () => { render(); extras(); });
+$("project").addEventListener("change", load); $("days").addEventListener("change", load); $("group").addEventListener("change", render);
+$("lang").addEventListener("change", e => { lang = e.target.value; try { localStorage.setItem("tm-lang", lang); } catch (x) {} render(); extras(); });
+$("mode").addEventListener("change", e => post("/api/mode", { mode: e.target.value, scope: "project" }));
+$("ix_build").addEventListener("click", () => post("/api/index/build", {}));
+$("ix_full").addEventListener("click", () => post("/api/index/build", { full: true }));
+$("run_doctor").addEventListener("click", async () => { try { const d = await api("/api/doctor"); $("doctor").replaceChildren(table(t("di_title"), [{ label: t("title"), get: c => c.check }, { label: t("state"), get: c => el("span", { class: c.level === "ok" ? "ok" : c.level === "error" ? "bad" : "warn", text: c.level }) }, { label: t("content"), get: c => c.detail }], d.checks)); } catch (e) { toast(e.message); } });
+$("copy_report").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("report_md").textContent); toast(t("copied")); } catch (e) { toast(t("failed")); } });
+$("save_report").addEventListener("click", () => { const a = el("a", { href: URL.createObjectURL(new Blob([$("report_md").textContent], { type: "text/markdown" })), download: "tokenmaster-report.md" }); a.click(); URL.revokeObjectURL(a.href); });
+document.querySelectorAll('input[name="scheme"]').forEach(i => i.addEventListener("change", () => {
+  document.querySelector('meta[name="color-scheme"]').content = i.value;
+  try { i.value === "light dark" ? localStorage.removeItem("color-scheme") : localStorage.setItem("color-scheme", i.value); } catch (e) {}
+}));
+addEventListener("storage", e => { if (e.key === "color-scheme") { document.querySelector('meta[name="color-scheme"]').content = e.newValue ?? "light dark"; render(); } });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+boot();
+</script>
+</body>
+</html>

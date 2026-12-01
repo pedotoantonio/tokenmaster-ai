@@ -1,0 +1,11 @@
+{
+  "id": "context-manager",
+  "number": 3,
+  "name": "Intelligent Context Manager",
+  "version": "1.0.0",
+  "priority": 40,
+  "events": [
+    "PreCompact"
+  ],
+  "description": "Local FTS index for large outputs and documents; selective retrieval; pre/post-compaction summaries."
+}

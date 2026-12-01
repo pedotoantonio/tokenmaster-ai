@@ -1,0 +1,17 @@
+{
+  "name": "tokenmaster-ai",
+  "version": "1.0.0",
+  "description": "TokenMaster AI - Intelligent Adaptive Token Optimization System: one local engine that trims command output, avoids duplicate reads, indexes code, keeps project memory and session checkpoints.",
+  "author": {
+    "name": "Antonio Pedoto"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "tokens",
+    "optimization",
+    "context",
+    "memory",
+    "code-index",
+    "analytics"
+  ]
+}

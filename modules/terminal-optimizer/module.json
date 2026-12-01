@@ -1,0 +1,16 @@
+{
+  "id": "terminal-optimizer",
+  "number": 2,
+  "name": "Terminal Output Optimization",
+  "version": "1.0.0",
+  "priority": 30,
+  "events": [
+    "PostToolUse"
+  ],
+  "description": "Family-aware filtering of command output after execution; raw output stays recoverable.",
+  "tools": {
+    "PostToolUse": [
+      "Bash"
+    ]
+  }
+}

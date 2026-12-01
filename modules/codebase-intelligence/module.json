@@ -1,0 +1,19 @@
+{
+  "id": "codebase-intelligence",
+  "number": 4,
+  "name": "Codebase Intelligence Engine",
+  "version": "1.0.0",
+  "priority": 60,
+  "events": [
+    "SessionStart",
+    "PostToolUse"
+  ],
+  "description": "Incremental hash-based code index: symbols, imports, repo map, full-text search.",
+  "tools": {
+    "PostToolUse": [
+      "Edit",
+      "Write",
+      "MultiEdit"
+    ]
+  }
+}

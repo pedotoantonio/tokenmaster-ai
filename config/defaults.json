@@ -1,0 +1,105 @@
+{
+  "mode": "auto",
+  "modules": {
+    "response-compression": {
+      "enabled": true
+    },
+    "terminal-optimizer": {
+      "enabled": true
+    },
+    "context-manager": {
+      "enabled": true
+    },
+    "codebase-intelligence": {
+      "enabled": true
+    },
+    "intelligent-file-reader": {
+      "enabled": true
+    },
+    "project-memory": {
+      "enabled": true
+    },
+    "model-router": {
+      "enabled": true
+    },
+    "mcp-optimizer": {
+      "enabled": true
+    },
+    "session-recovery": {
+      "enabled": true
+    },
+    "duplicate-prevention": {
+      "enabled": true
+    },
+    "task-planner": {
+      "enabled": true
+    },
+    "token-analytics": {
+      "enabled": true
+    },
+    "adaptive-engine": {
+      "enabled": true
+    },
+    "security-guardian": {
+      "enabled": true
+    }
+  },
+  "terminal": {
+    "min_chars": 1200,
+    "raw_retention_days": 7,
+    "raw_max_bytes": 5000000
+  },
+  "reader": {
+    "min_lines_for_dedupe": 40
+  },
+  "dedupe": {
+    "ttl_seconds": 120
+  },
+  "memory": {
+    "inject_budget_tokens": 150,
+    "default_ttl_days": 0
+  },
+  "checkpoint": {
+    "auto": true,
+    "min_interval_seconds": 300,
+    "keep": 30
+  },
+  "index": {
+    "auto_refresh": true,
+    "max_file_bytes": 600000,
+    "max_files": 20000,
+    "extra_exclude": []
+  },
+  "adaptive": {
+    "min_samples": 8,
+    "min_saving_pct": 5.0,
+    "max_recovery_rate": 0.3,
+    "reprobe_after": 50
+  },
+  "hooks": {
+    "time_budget_ms": 1500
+  },
+  "logging": {
+    "level": "warn",
+    "retention_days": 30
+  },
+  "dashboard": {
+    "enabled": false,
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "statusline": {
+    "segments": [
+      "mode",
+      "model",
+      "ctx",
+      "saved",
+      "idx",
+      "mem",
+      "sec",
+      "limits"
+    ],
+    "chain": ""
+  },
+  "telemetry": false
+}

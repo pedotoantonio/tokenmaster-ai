@@ -1,0 +1,55 @@
+TokenMaster AI offline benchmark  (estimates, ~4 chars/token; no API calls)
+
+A. Terminal filters on the synthetic corpus (16 cases)
+   mode           before     after    saved filter ms  quality gate
+   lite            90902     57730    36.5%      83.7  PASS
+   auto            90902     14302    84.3%     151.2  PASS
+   balanced        90902     14302    84.3%     147.2  PASS
+   eco             90902     14302    84.3%     143.6  PASS
+   aggressive      90902     10428    88.5%     148.3  PASS
+   maximum         90902      7980    91.2%     152.9  PASS
+   debug           90902     71444    21.4%      47.3  PASS
+   security        90902     81776    10.0%      30.1  PASS
+
+   per case, mode auto:
+   pip install                                pip             5522 ->    499   91.0%
+   npm install                                npm             3583 ->    129   96.4%
+   pytest (all pass, verbose)                 pytest         10950 ->    170   98.4%
+   pytest (failures)                          pytest           744 ->    450   39.5%
+   cargo build (error)                        cargo           2272 ->    160   93.0%
+   docker build (error)                       docker          9142 ->    250   97.3%
+   git clone                                  git-transfer    4842 ->     91   98.1%
+   mvn package (error)                        maven           7653 ->    189   97.5%
+   go test -v (one failure)                   go              5535 ->    366   93.4%
+   application log (kubectl logs)             log            25825 ->    184   99.3%
+   tsc (70 errors)                            compiler        1991 ->   1991    0.0%
+   jest (one failure)                         jest            1909 ->    151   92.1%
+   gradle build (test failure)                gradle          1423 ->    161   88.7%
+   psql query (500 rows)                      sql             8784 ->   8784    0.0%
+   git diff (content, must stay verbatim)     generic          714 ->    714    0.0%
+   short output (must not be touched)         git-status        13 ->     13    0.0%
+
+B. Hook overhead (real process, median of 12 runs)
+   PreToolUse (Read)                          188.8 ms (max 237.2)
+   PostToolUse (small Bash output)            202.0 ms (max 210.8)
+   PostToolUse (large Bash output)            278.0 ms (max 335.5)
+   UserPromptSubmit                           215.0 ms (max 253.8)
+   python interpreter start (reference)        70.6 ms (max 70.6)
+
+C. Scripted workload replayed through the hooks (a model, not a recorded session)
+   auto  tool output without TokenMaster: 91747 tok | entering context with TokenMaster: 33554 tok | saved 63.4%  (18 calls, 2 advised once, 6 outputs trimmed)
+   eco   tool output without TokenMaster: 92675 tok | entering context with TokenMaster: 20468 tok | saved 77.9%  (20 calls, 3 advised once, 6 outputs trimmed)
+
+D. Fixed cost: style block injected once per context (tokens)
+   off 0, lite 88, balanced 117, eco 108, aggressive 108, maximum 109, development 117, debug 88, documentation 0, security 88, research 88, architect 88, auto 88
+
+E. Code index: 12 files, 700 symbols | first build 214 ms | incremental 29 ms
+   large file: full read ~14494 tok | outline ~403 tok | one 60-line range ~447 tok
+
+F. Other tools - NOT measured here (not installed; live A/B runs consume quota and need consent):
+   Caveman       terse voice ~3% shorter than a plain 'answer concisely' baseline; ruleset ~1,160 input tokens  [project README/benchmarks (author-reported)]
+   RTK           60-90% of Bash output bytes on supported commands (bytes/4 estimate)  [project docs (author-reported)]
+   Context Mode  median 99.4% of output bytes on rows >= 10 KB; +2.2% total cost on six short tasks (issue #1426)  [project benchmark and issue tracker (author-reported)]
+
+Reading the numbers: A and C apply to tool output only. A session also contains prompts, reasoning, file edits and
+cached context that TokenMaster does not touch, so whole-session savings are lower. Measure yours with `tm stats`.

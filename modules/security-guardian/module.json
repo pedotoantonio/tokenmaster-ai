@@ -1,0 +1,9 @@
+{
+  "id": "security-guardian",
+  "number": 14,
+  "name": "Quality & Security Guardian",
+  "version": "1.0.0",
+  "priority": 1,
+  "events": [],
+  "description": "Absolute priority: vetoes any optimization that could harm correctness, diagnostics or security; redacts secrets from stored data."
+}

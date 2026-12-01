@@ -1,0 +1,24 @@
+{
+  "id": "duplicate-prevention",
+  "number": 10,
+  "name": "Duplicate Operation Prevention",
+  "version": "1.0.0",
+  "priority": 20,
+  "events": [
+    "PreToolUse",
+    "PostToolUse"
+  ],
+  "description": "Detects identical read-only tool calls on unchanged state; advises once, never blocks twice.",
+  "tools": {
+    "PreToolUse": [
+      "Grep",
+      "Glob",
+      "Bash"
+    ],
+    "PostToolUse": [
+      "Grep",
+      "Glob",
+      "Bash"
+    ]
+  }
+}

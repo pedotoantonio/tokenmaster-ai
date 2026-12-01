@@ -1,0 +1,12 @@
+{
+  "id": "response-compression",
+  "number": 1,
+  "name": "Intelligent Response Compression",
+  "version": "1.0.0",
+  "priority": 20,
+  "events": [
+    "SessionStart",
+    "UserPromptSubmit"
+  ],
+  "description": "Short, level-based answer-style rules injected once per context; never compresses code, errors, security notes or requested docs."
+}

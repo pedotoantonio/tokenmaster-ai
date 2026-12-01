@@ -1,0 +1,9 @@
+{
+  "id": "adaptive-engine",
+  "number": 13,
+  "name": "Adaptive Optimization Engine",
+  "version": "1.0.0",
+  "priority": 15,
+  "events": [],
+  "description": "Measures each strategy per command family and disables or softens what does not pay off."
+}

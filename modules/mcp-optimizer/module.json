@@ -1,0 +1,9 @@
+{
+  "id": "mcp-optimizer",
+  "number": 8,
+  "name": "MCP Optimization Manager",
+  "version": "1.0.0",
+  "priority": 80,
+  "events": [],
+  "description": "Read-only audit of configured MCP servers: unused servers, duplicate tools, repeated calls."
+}

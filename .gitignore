@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dist/
+.pytest_cache/
+*.tmp
+.tokenmaster.json
+REPORT.it.md

@@ -1,0 +1,16 @@
+{
+  "_doc": "response: off|lite|standard|terse|ultra. terminal: 0 off, 1 light (lossless-ish), 2 family filters, 3 tight caps. reader: off|advise|guide. dedupe: off|on. max_lines: cap of an optimized command output. large_file_lines: full reads above this size get an outline first.",
+  "off":           {"response": "off",      "terminal": 0, "reader": "off",    "dedupe": "off", "max_lines": 0,   "large_file_lines": 0,    "resume_tokens": 0},
+  "lite":          {"response": "lite",     "terminal": 1, "reader": "off",    "dedupe": "off", "max_lines": 400, "large_file_lines": 0,    "resume_tokens": 250},
+  "balanced":      {"response": "standard", "terminal": 2, "reader": "guide",  "dedupe": "on",  "max_lines": 200, "large_file_lines": 1500, "resume_tokens": 300},
+  "eco":           {"response": "terse",    "terminal": 2, "reader": "guide",  "dedupe": "on",  "max_lines": 150, "large_file_lines": 1000, "resume_tokens": 250},
+  "aggressive":    {"response": "terse",    "terminal": 3, "reader": "guide",  "dedupe": "on",  "max_lines": 100, "large_file_lines": 800,  "resume_tokens": 200},
+  "maximum":       {"response": "ultra",    "terminal": 3, "reader": "guide",  "dedupe": "on",  "max_lines": 60,  "large_file_lines": 500,  "resume_tokens": 150},
+  "development":   {"response": "standard", "terminal": 2, "reader": "guide",  "dedupe": "on",  "max_lines": 200, "large_file_lines": 1500, "resume_tokens": 300},
+  "debug":         {"response": "lite",     "terminal": 1, "reader": "advise", "dedupe": "off", "max_lines": 600, "large_file_lines": 3000, "resume_tokens": 400},
+  "documentation": {"response": "off",      "terminal": 2, "reader": "guide",  "dedupe": "on",  "max_lines": 200, "large_file_lines": 1500, "resume_tokens": 300},
+  "security":      {"response": "lite",     "terminal": 1, "reader": "off",    "dedupe": "off", "max_lines": 800, "large_file_lines": 0,    "resume_tokens": 400},
+  "research":      {"response": "lite",     "terminal": 2, "reader": "advise", "dedupe": "on",  "max_lines": 250, "large_file_lines": 2000, "resume_tokens": 400},
+  "architect":     {"response": "lite",     "terminal": 2, "reader": "advise", "dedupe": "on",  "max_lines": 250, "large_file_lines": 2000, "resume_tokens": 400},
+  "auto":          {"response": "lite",     "terminal": 2, "reader": "guide",  "dedupe": "on",  "max_lines": 250, "large_file_lines": 2000, "resume_tokens": 300}
+}

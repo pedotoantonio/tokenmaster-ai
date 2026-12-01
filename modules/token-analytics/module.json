@@ -1,0 +1,9 @@
+{
+  "id": "token-analytics",
+  "number": 12,
+  "name": "Token Analytics Engine",
+  "version": "1.0.0",
+  "priority": 90,
+  "events": [],
+  "description": "Real usage from transcripts and estimated savings from optimizations, always labelled separately."
+}

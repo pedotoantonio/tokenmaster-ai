@@ -1,0 +1,1193 @@
+{
+  "generated": "2026-11-30 11:11:55",
+  "python": "3.12.10",
+  "platform": "win32",
+  "runs": 12,
+  "filters": {
+    "lite": {
+      "orig": 90902,
+      "opt": 57730,
+      "saved_pct": 36.5,
+      "filter_ms": 83.7,
+      "quality_gate": "PASS",
+      "failed": [],
+      "cases": [
+        {
+          "case": "pip install",
+          "family": "pip",
+          "orig": 5522,
+          "opt": 5522,
+          "saved_pct": 0.0,
+          "ms": 6.8
+        },
+        {
+          "case": "npm install",
+          "family": "npm",
+          "orig": 3583,
+          "opt": 3583,
+          "saved_pct": 0.0,
+          "ms": 0.48
+        },
+        {
+          "case": "pytest (all pass, verbose)",
+          "family": "pytest",
+          "orig": 10950,
+          "opt": 4644,
+          "saved_pct": 57.6,
+          "ms": 10.32
+        },
+        {
+          "case": "pytest (failures)",
+          "family": "pytest",
+          "orig": 744,
+          "opt": 744,
+          "saved_pct": 0.0,
+          "ms": 0.14
+        },
+        {
+          "case": "cargo build (error)",
+          "family": "cargo",
+          "orig": 2272,
+          "opt": 2272,
+          "saved_pct": 0.0,
+          "ms": 0.39
+        },
+        {
+          "case": "docker build (error)",
+          "family": "docker",
+          "orig": 9142,
+          "opt": 4421,
+          "saved_pct": 51.6,
+          "ms": 18.26
+        },
+        {
+          "case": "git clone",
+          "family": "git-transfer",
+          "orig": 4842,
+          "opt": 3100,
+          "saved_pct": 36.0,
+          "ms": 4.37
+        },
+        {
+          "case": "mvn package (error)",
+          "family": "maven",
+          "orig": 7653,
+          "opt": 7653,
+          "saved_pct": 0.0,
+          "ms": 0.82
+        },
+        {
+          "case": "go test -v (one failure)",
+          "family": "go",
+          "orig": 5535,
+          "opt": 2050,
+          "saved_pct": 63.0,
+          "ms": 7.39
+        },
+        {
+          "case": "application log (kubectl logs)",
+          "family": "log",
+          "orig": 25825,
+          "opt": 8907,
+          "saved_pct": 65.5,
+          "ms": 32.82
+        },
+        {
+          "case": "tsc (70 errors)",
+          "family": "compiler",
+          "orig": 1991,
+          "opt": 1991,
+          "saved_pct": 0.0,
+          "ms": 0.28
+        },
+        {
+          "case": "jest (one failure)",
+          "family": "jest",
+          "orig": 1909,
+          "opt": 1909,
+          "saved_pct": 0.0,
+          "ms": 0.37
+        },
+        {
+          "case": "gradle build (test failure)",
+          "family": "gradle",
+          "orig": 1423,
+          "opt": 1423,
+          "saved_pct": 0.0,
+          "ms": 0.27
+        },
+        {
+          "case": "psql query (500 rows)",
+          "family": "sql",
+          "orig": 8784,
+          "opt": 8784,
+          "saved_pct": 0.0,
+          "ms": 0.87
+        },
+        {
+          "case": "git diff (content, must stay verbatim)",
+          "family": "generic",
+          "orig": 714,
+          "opt": 714,
+          "saved_pct": 0.0,
+          "ms": 0.14
+        },
+        {
+          "case": "short output (must not be touched)",
+          "family": "git-status",
+          "orig": 13,
+          "opt": 13,
+          "saved_pct": 0.0,
+          "ms": 0.04
+        }
+      ]
+    },
+    "auto": {
+      "orig": 90902,
+      "opt": 14302,
+      "saved_pct": 84.3,
+      "filter_ms": 151.2,
+      "quality_gate": "PASS",
+      "failed": [],
+      "cases": [
+        {
+          "case": "pip install",
+          "family": "pip",
+          "orig": 5522,
+          "opt": 499,
+          "saved_pct": 91.0,
+          "ms": 15.39
+        },
+        {
+          "case": "npm install",
+          "family": "npm",
+          "orig": 3583,
+          "opt": 129,
+          "saved_pct": 96.4,
+          "ms": 7.38
+        },
+        {
+          "case": "pytest (all pass, verbose)",
+          "family": "pytest",
+          "orig": 10950,
+          "opt": 170,
+          "saved_pct": 98.4,
+          "ms": 20.58
+        },
+        {
+          "case": "pytest (failures)",
+          "family": "pytest",
+          "orig": 744,
+          "opt": 450,
+          "saved_pct": 39.5,
+          "ms": 1.11
+        },
+        {
+          "case": "cargo build (error)",
+          "family": "cargo",
+          "orig": 2272,
+          "opt": 160,
+          "saved_pct": 93.0,
+          "ms": 7.11
+        },
+        {
+          "case": "docker build (error)",
+          "family": "docker",
+          "orig": 9142,
+          "opt": 250,
+          "saved_pct": 97.3,
+          "ms": 21.68
+        },
+        {
+          "case": "git clone",
+          "family": "git-transfer",
+          "orig": 4842,
+          "opt": 91,
+          "saved_pct": 98.1,
+          "ms": 10.89
+        },
+        {
+          "case": "mvn package (error)",
+          "family": "maven",
+          "orig": 7653,
+          "opt": 189,
+          "saved_pct": 97.5,
+          "ms": 19.56
+        },
+        {
+          "case": "go test -v (one failure)",
+          "family": "go",
+          "orig": 5535,
+          "opt": 366,
+          "saved_pct": 93.4,
+          "ms": 13.36
+        },
+        {
+          "case": "application log (kubectl logs)",
+          "family": "log",
+          "orig": 25825,
+          "opt": 184,
+          "saved_pct": 99.3,
+          "ms": 20.7
+        },
+        {
+          "case": "tsc (70 errors)",
+          "family": "compiler",
+          "orig": 1991,
+          "opt": 1991,
+          "saved_pct": 0.0,
+          "ms": 3.49
+        },
+        {
+          "case": "jest (one failure)",
+          "family": "jest",
+          "orig": 1909,
+          "opt": 151,
+          "saved_pct": 92.1,
+          "ms": 4.79
+        },
+        {
+          "case": "gradle build (test failure)",
+          "family": "gradle",
+          "orig": 1423,
+          "opt": 161,
+          "saved_pct": 88.7,
+          "ms": 3.78
+        },
+        {
+          "case": "psql query (500 rows)",
+          "family": "sql",
+          "orig": 8784,
+          "opt": 8784,
+          "saved_pct": 0.0,
+          "ms": 0.94
+        },
+        {
+          "case": "git diff (content, must stay verbatim)",
+          "family": "generic",
+          "orig": 714,
+          "opt": 714,
+          "saved_pct": 0.0,
+          "ms": 0.15
+        },
+        {
+          "case": "short output (must not be touched)",
+          "family": "git-status",
+          "orig": 13,
+          "opt": 13,
+          "saved_pct": 0.0,
+          "ms": 0.29
+        }
+      ]
+    },
+    "balanced": {
+      "orig": 90902,
+      "opt": 14302,
+      "saved_pct": 84.3,
+      "filter_ms": 147.2,
+      "quality_gate": "PASS",
+      "failed": [],
+      "cases": [
+        {
+          "case": "pip install",
+          "family": "pip",
+          "orig": 5522,
+          "opt": 499,
+          "saved_pct": 91.0,
+          "ms": 12.98
+        },
+        {
+          "case": "npm install",
+          "family": "npm",
+          "orig": 3583,
+          "opt": 129,
+          "saved_pct": 96.4,
+          "ms": 7.44
+        },
+        {
+          "case": "pytest (all pass, verbose)",
+          "family": "pytest",
+          "orig": 10950,
+          "opt": 170,
+          "saved_pct": 98.4,
+          "ms": 18.93
+        },
+        {
+          "case": "pytest (failures)",
+          "family": "pytest",
+          "orig": 744,
+          "opt": 450,
+          "saved_pct": 39.5,
+          "ms": 1.13
+        },
+        {
+          "case": "cargo build (error)",
+          "family": "cargo",
+          "orig": 2272,
+          "opt": 160,
+          "saved_pct": 93.0,
+          "ms": 5.36
+        },
+        {
+          "case": "docker build (error)",
+          "family": "docker",
+          "orig": 9142,
+          "opt": 250,
+          "saved_pct": 97.3,
+          "ms": 21.46
+        },
+        {
+          "case": "git clone",
+          "family": "git-transfer",
+          "orig": 4842,
+          "opt": 91,
+          "saved_pct": 98.1,
+          "ms": 10.14
+        },
+        {
+          "case": "mvn package (error)",
+          "family": "maven",
+          "orig": 7653,
+          "opt": 189,
+          "saved_pct": 97.5,
+          "ms": 17.32
+        },
+        {
+          "case": "go test -v (one failure)",
+          "family": "go",
+          "orig": 5535,
+          "opt": 366,
+          "saved_pct": 93.4,
+          "ms": 13.83
+        },
+        {
+          "case": "application log (kubectl logs)",
+          "family": "log",
+          "orig": 25825,
+          "opt": 184,
+          "saved_pct": 99.3,
+          "ms": 21.63
+        },
+        {
+          "case": "tsc (70 errors)",
+          "family": "compiler",
+          "orig": 1991,
+          "opt": 1991,
+          "saved_pct": 0.0,
+          "ms": 4.61
+        },
+        {
+          "case": "jest (one failure)",
+          "family": "jest",
+          "orig": 1909,
+          "opt": 151,
+          "saved_pct": 92.1,
+          "ms": 5.94
+        },
+        {
+          "case": "gradle build (test failure)",
+          "family": "gradle",
+          "orig": 1423,
+          "opt": 161,
+          "saved_pct": 88.7,
+          "ms": 5.17
+        },
+        {
+          "case": "psql query (500 rows)",
+          "family": "sql",
+          "orig": 8784,
+          "opt": 8784,
+          "saved_pct": 0.0,
+          "ms": 0.99
+        },
+        {
+          "case": "git diff (content, must stay verbatim)",
+          "family": "generic",
+          "orig": 714,
+          "opt": 714,
+          "saved_pct": 0.0,
+          "ms": 0.14
+        },
+        {
+          "case": "short output (must not be touched)",
+          "family": "git-status",
+          "orig": 13,
+          "opt": 13,
+          "saved_pct": 0.0,
+          "ms": 0.1
+        }
+      ]
+    },
+    "eco": {
+      "orig": 90902,
+      "opt": 14302,
+      "saved_pct": 84.3,
+      "filter_ms": 143.6,
+      "quality_gate": "PASS",
+      "failed": [],
+      "cases": [
+        {
+          "case": "pip install",
+          "family": "pip",
+          "orig": 5522,
+          "opt": 499,
+          "saved_pct": 91.0,
+          "ms": 13.86
+        },
+        {
+          "case": "npm install",
+          "family": "npm",
+          "orig": 3583,
+          "opt": 129,
+          "saved_pct": 96.4,
+          "ms": 6.67
+        },
+        {
+          "case": "pytest (all pass, verbose)",
+          "family": "pytest",
+          "orig": 10950,
+          "opt": 170,
+          "saved_pct": 98.4,
+          "ms": 17.95
+        },
+        {
+          "case": "pytest (failures)",
+          "family": "pytest",
+          "orig": 744,
+          "opt": 450,
+          "saved_pct": 39.5,
+          "ms": 1.09
+        },
+        {
+          "case": "cargo build (error)",
+          "family": "cargo",
+          "orig": 2272,
+          "opt": 160,
+          "saved_pct": 93.0,
+          "ms": 5.45
+        },
+        {
+          "case": "docker build (error)",
+          "family": "docker",
+          "orig": 9142,
+          "opt": 250,
+          "saved_pct": 97.3,
+          "ms": 21.09
+        },
+        {
+          "case": "git clone",
+          "family": "git-transfer",
+          "orig": 4842,
+          "opt": 91,
+          "saved_pct": 98.1,
+          "ms": 10.32
+        },
+        {
+          "case": "mvn package (error)",
+          "family": "maven",
+          "orig": 7653,
+          "opt": 189,
+          "saved_pct": 97.5,
+          "ms": 21.71
+        },
+        {
+          "case": "go test -v (one failure)",
+          "family": "go",
+          "orig": 5535,
+          "opt": 366,
+          "saved_pct": 93.4,
+          "ms": 11.83
+        },
+        {
+          "case": "application log (kubectl logs)",
+          "family": "log",
+          "orig": 25825,
+          "opt": 184,
+          "saved_pct": 99.3,
+          "ms": 20.87
+        },
+        {
+          "case": "tsc (70 errors)",
+          "family": "compiler",
+          "orig": 1991,
+          "opt": 1991,
+          "saved_pct": 0.0,
+          "ms": 3.53
+        },
+        {
+          "case": "jest (one failure)",
+          "family": "jest",
+          "orig": 1909,
+          "opt": 151,
+          "saved_pct": 92.1,
+          "ms": 4.51
+        },
+        {
+          "case": "gradle build (test failure)",
+          "family": "gradle",
+          "orig": 1423,
+          "opt": 161,
+          "saved_pct": 88.7,
+          "ms": 3.51
+        },
+        {
+          "case": "psql query (500 rows)",
+          "family": "sql",
+          "orig": 8784,
+          "opt": 8784,
+          "saved_pct": 0.0,
+          "ms": 0.87
+        },
+        {
+          "case": "git diff (content, must stay verbatim)",
+          "family": "generic",
+          "orig": 714,
+          "opt": 714,
+          "saved_pct": 0.0,
+          "ms": 0.19
+        },
+        {
+          "case": "short output (must not be touched)",
+          "family": "git-status",
+          "orig": 13,
+          "opt": 13,
+          "saved_pct": 0.0,
+          "ms": 0.1
+        }
+      ]
+    },
+    "aggressive": {
+      "orig": 90902,
+      "opt": 10428,
+      "saved_pct": 88.5,
+      "filter_ms": 148.3,
+      "quality_gate": "PASS",
+      "failed": [],
+      "cases": [
+        {
+          "case": "pip install",
+          "family": "pip",
+          "orig": 5522,
+          "opt": 499,
+          "saved_pct": 91.0,
+          "ms": 14.45
+        },
+        {
+          "case": "npm install",
+          "family": "npm",
+          "orig": 3583,
+          "opt": 129,
+          "saved_pct": 96.4,
+          "ms": 6.5
+        },
+        {
+          "case": "pytest (all pass, verbose)",
+          "family": "pytest",
+          "orig": 10950,
+          "opt": 170,
+          "saved_pct": 98.4,
+          "ms": 17.86
+        },
+        {
+          "case": "pytest (failures)",
+          "family": "pytest",
+          "orig": 744,
+          "opt": 450,
+          "saved_pct": 39.5,
+          "ms": 1.13
+        },
+        {
+          "case": "cargo build (error)",
+          "family": "cargo",
+          "orig": 2272,
+          "opt": 160,
+          "saved_pct": 93.0,
+          "ms": 6.47
+        },
+        {
+          "case": "docker build (error)",
+          "family": "docker",
+          "orig": 9142,
+          "opt": 250,
+          "saved_pct": 97.3,
+          "ms": 20.5
+        },
+        {
+          "case": "git clone",
+          "family": "git-transfer",
+          "orig": 4842,
+          "opt": 91,
+          "saved_pct": 98.1,
+          "ms": 10.32
+        },
+        {
+          "case": "mvn package (error)",
+          "family": "maven",
+          "orig": 7653,
+          "opt": 189,
+          "saved_pct": 97.5,
+          "ms": 17.86
+        },
+        {
+          "case": "go test -v (one failure)",
+          "family": "go",
+          "orig": 5535,
+          "opt": 366,
+          "saved_pct": 93.4,
+          "ms": 13.2
+        },
+        {
+          "case": "application log (kubectl logs)",
+          "family": "log",
+          "orig": 25825,
+          "opt": 184,
+          "saved_pct": 99.3,
+          "ms": 20.15
+        },
+        {
+          "case": "tsc (70 errors)",
+          "family": "compiler",
+          "orig": 1991,
+          "opt": 1991,
+          "saved_pct": 0.0,
+          "ms": 3.59
+        },
+        {
+          "case": "jest (one failure)",
+          "family": "jest",
+          "orig": 1909,
+          "opt": 151,
+          "saved_pct": 92.1,
+          "ms": 4.55
+        },
+        {
+          "case": "gradle build (test failure)",
+          "family": "gradle",
+          "orig": 1423,
+          "opt": 161,
+          "saved_pct": 88.7,
+          "ms": 3.36
+        },
+        {
+          "case": "psql query (500 rows)",
+          "family": "sql",
+          "orig": 8784,
+          "opt": 4910,
+          "saved_pct": 44.1,
+          "ms": 8.07
+        },
+        {
+          "case": "git diff (content, must stay verbatim)",
+          "family": "generic",
+          "orig": 714,
+          "opt": 714,
+          "saved_pct": 0.0,
+          "ms": 0.16
+        },
+        {
+          "case": "short output (must not be touched)",
+          "family": "git-status",
+          "orig": 13,
+          "opt": 13,
+          "saved_pct": 0.0,
+          "ms": 0.12
+        }
+      ]
+    },
+    "maximum": {
+      "orig": 90902,
+      "opt": 7980,
+      "saved_pct": 91.2,
+      "filter_ms": 152.9,
+      "quality_gate": "PASS",
+      "failed": [],
+      "cases": [
+        {
+          "case": "pip install",
+          "family": "pip",
+          "orig": 5522,
+          "opt": 499,
+          "saved_pct": 91.0,
+          "ms": 13.69
+        },
+        {
+          "case": "npm install",
+          "family": "npm",
+          "orig": 3583,
+          "opt": 129,
+          "saved_pct": 96.4,
+          "ms": 7.84
+        },
+        {
+          "case": "pytest (all pass, verbose)",
+          "family": "pytest",
+          "orig": 10950,
+          "opt": 170,
+          "saved_pct": 98.4,
+          "ms": 17.81
+        },
+        {
+          "case": "pytest (failures)",
+          "family": "pytest",
+          "orig": 744,
+          "opt": 450,
+          "saved_pct": 39.5,
+          "ms": 1.12
+        },
+        {
+          "case": "cargo build (error)",
+          "family": "cargo",
+          "orig": 2272,
+          "opt": 160,
+          "saved_pct": 93.0,
+          "ms": 5.84
+        },
+        {
+          "case": "docker build (error)",
+          "family": "docker",
+          "orig": 9142,
+          "opt": 250,
+          "saved_pct": 97.3,
+          "ms": 20.51
+        },
+        {
+          "case": "git clone",
+          "family": "git-transfer",
+          "orig": 4842,
+          "opt": 91,
+          "saved_pct": 98.1,
+          "ms": 11.73
+        },
+        {
+          "case": "mvn package (error)",
+          "family": "maven",
+          "orig": 7653,
+          "opt": 189,
+          "saved_pct": 97.5,
+          "ms": 17.58
+        },
+        {
+          "case": "go test -v (one failure)",
+          "family": "go",
+          "orig": 5535,
+          "opt": 291,
+          "saved_pct": 94.7,
+          "ms": 13.15
+        },
+        {
+          "case": "application log (kubectl logs)",
+          "family": "log",
+          "orig": 25825,
+          "opt": 184,
+          "saved_pct": 99.3,
+          "ms": 19.52
+        },
+        {
+          "case": "tsc (70 errors)",
+          "family": "compiler",
+          "orig": 1991,
+          "opt": 1578,
+          "saved_pct": 20.7,
+          "ms": 4.24
+        },
+        {
+          "case": "jest (one failure)",
+          "family": "jest",
+          "orig": 1909,
+          "opt": 151,
+          "saved_pct": 92.1,
+          "ms": 4.65
+        },
+        {
+          "case": "gradle build (test failure)",
+          "family": "gradle",
+          "orig": 1423,
+          "opt": 161,
+          "saved_pct": 88.7,
+          "ms": 3.42
+        },
+        {
+          "case": "psql query (500 rows)",
+          "family": "sql",
+          "orig": 8784,
+          "opt": 2950,
+          "saved_pct": 66.4,
+          "ms": 11.56
+        },
+        {
+          "case": "git diff (content, must stay verbatim)",
+          "family": "generic",
+          "orig": 714,
+          "opt": 714,
+          "saved_pct": 0.0,
+          "ms": 0.16
+        },
+        {
+          "case": "short output (must not be touched)",
+          "family": "git-status",
+          "orig": 13,
+          "opt": 13,
+          "saved_pct": 0.0,
+          "ms": 0.1
+        }
+      ]
+    },
+    "debug": {
+      "orig": 90902,
+      "opt": 71444,
+      "saved_pct": 21.4,
+      "filter_ms": 47.3,
+      "quality_gate": "PASS",
+      "failed": [],
+      "cases": [
+        {
+          "case": "pip install",
+          "family": "pip",
+          "orig": 5522,
+          "opt": 5522,
+          "saved_pct": 0.0,
+          "ms": 0.69
+        },
+        {
+          "case": "npm install",
+          "family": "npm",
+          "orig": 3583,
+          "opt": 3583,
+          "saved_pct": 0.0,
+          "ms": 0.43
+        },
+        {
+          "case": "pytest (all pass, verbose)",
+          "family": "pytest",
+          "orig": 10950,
+          "opt": 7017,
+          "saved_pct": 35.9,
+          "ms": 6.72
+        },
+        {
+          "case": "pytest (failures)",
+          "family": "pytest",
+          "orig": 744,
+          "opt": 744,
+          "saved_pct": 0.0,
+          "ms": 0.12
+        },
+        {
+          "case": "cargo build (error)",
+          "family": "cargo",
+          "orig": 2272,
+          "opt": 2272,
+          "saved_pct": 0.0,
+          "ms": 0.49
+        },
+        {
+          "case": "docker build (error)",
+          "family": "docker",
+          "orig": 9142,
+          "opt": 9142,
+          "saved_pct": 0.0,
+          "ms": 1.05
+        },
+        {
+          "case": "git clone",
+          "family": "git-transfer",
+          "orig": 4842,
+          "opt": 4842,
+          "saved_pct": 0.0,
+          "ms": 0.64
+        },
+        {
+          "case": "mvn package (error)",
+          "family": "maven",
+          "orig": 7653,
+          "opt": 7653,
+          "saved_pct": 0.0,
+          "ms": 0.77
+        },
+        {
+          "case": "go test -v (one failure)",
+          "family": "go",
+          "orig": 5535,
+          "opt": 3033,
+          "saved_pct": 45.2,
+          "ms": 5.08
+        },
+        {
+          "case": "application log (kubectl logs)",
+          "family": "log",
+          "orig": 25825,
+          "opt": 12802,
+          "saved_pct": 50.4,
+          "ms": 29.38
+        },
+        {
+          "case": "tsc (70 errors)",
+          "family": "compiler",
+          "orig": 1991,
+          "opt": 1991,
+          "saved_pct": 0.0,
+          "ms": 0.31
+        },
+        {
+          "case": "jest (one failure)",
+          "family": "jest",
+          "orig": 1909,
+          "opt": 1909,
+          "saved_pct": 0.0,
+          "ms": 0.3
+        },
+        {
+          "case": "gradle build (test failure)",
+          "family": "gradle",
+          "orig": 1423,
+          "opt": 1423,
+          "saved_pct": 0.0,
+          "ms": 0.24
+        },
+        {
+          "case": "psql query (500 rows)",
+          "family": "sql",
+          "orig": 8784,
+          "opt": 8784,
+          "saved_pct": 0.0,
+          "ms": 0.86
+        },
+        {
+          "case": "git diff (content, must stay verbatim)",
+          "family": "generic",
+          "orig": 714,
+          "opt": 714,
+          "saved_pct": 0.0,
+          "ms": 0.15
+        },
+        {
+          "case": "short output (must not be touched)",
+          "family": "git-status",
+          "orig": 13,
+          "opt": 13,
+          "saved_pct": 0.0,
+          "ms": 0.04
+        }
+      ]
+    },
+    "security": {
+      "orig": 90902,
+      "opt": 81776,
+      "saved_pct": 10.0,
+      "filter_ms": 30.1,
+      "quality_gate": "PASS",
+      "failed": [],
+      "cases": [
+        {
+          "case": "pip install",
+          "family": "pip",
+          "orig": 5522,
+          "opt": 5522,
+          "saved_pct": 0.0,
+          "ms": 0.71
+        },
+        {
+          "case": "npm install",
+          "family": "npm",
+          "orig": 3583,
+          "opt": 3583,
+          "saved_pct": 0.0,
+          "ms": 0.46
+        },
+        {
+          "case": "pytest (all pass, verbose)",
+          "family": "pytest",
+          "orig": 10950,
+          "opt": 10950,
+          "saved_pct": 0.0,
+          "ms": 1.23
+        },
+        {
+          "case": "pytest (failures)",
+          "family": "pytest",
+          "orig": 744,
+          "opt": 744,
+          "saved_pct": 0.0,
+          "ms": 0.11
+        },
+        {
+          "case": "cargo build (error)",
+          "family": "cargo",
+          "orig": 2272,
+          "opt": 2272,
+          "saved_pct": 0.0,
+          "ms": 0.83
+        },
+        {
+          "case": "docker build (error)",
+          "family": "docker",
+          "orig": 9142,
+          "opt": 9142,
+          "saved_pct": 0.0,
+          "ms": 1.34
+        },
+        {
+          "case": "git clone",
+          "family": "git-transfer",
+          "orig": 4842,
+          "opt": 4842,
+          "saved_pct": 0.0,
+          "ms": 0.86
+        },
+        {
+          "case": "mvn package (error)",
+          "family": "maven",
+          "orig": 7653,
+          "opt": 7653,
+          "saved_pct": 0.0,
+          "ms": 0.9
+        },
+        {
+          "case": "go test -v (one failure)",
+          "family": "go",
+          "orig": 5535,
+          "opt": 5535,
+          "saved_pct": 0.0,
+          "ms": 1.21
+        },
+        {
+          "case": "application log (kubectl logs)",
+          "family": "log",
+          "orig": 25825,
+          "opt": 16699,
+          "saved_pct": 35.3,
+          "ms": 20.2
+        },
+        {
+          "case": "tsc (70 errors)",
+          "family": "compiler",
+          "orig": 1991,
+          "opt": 1991,
+          "saved_pct": 0.0,
+          "ms": 0.35
+        },
+        {
+          "case": "jest (one failure)",
+          "family": "jest",
+          "orig": 1909,
+          "opt": 1909,
+          "saved_pct": 0.0,
+          "ms": 0.34
+        },
+        {
+          "case": "gradle build (test failure)",
+          "family": "gradle",
+          "orig": 1423,
+          "opt": 1423,
+          "saved_pct": 0.0,
+          "ms": 0.41
+        },
+        {
+          "case": "psql query (500 rows)",
+          "family": "sql",
+          "orig": 8784,
+          "opt": 8784,
+          "saved_pct": 0.0,
+          "ms": 1.02
+        },
+        {
+          "case": "git diff (content, must stay verbatim)",
+          "family": "generic",
+          "orig": 714,
+          "opt": 714,
+          "saved_pct": 0.0,
+          "ms": 0.13
+        },
+        {
+          "case": "short output (must not be touched)",
+          "family": "git-status",
+          "orig": 13,
+          "opt": 13,
+          "saved_pct": 0.0,
+          "ms": 0.04
+        }
+      ]
+    }
+  },
+  "hook_overhead": {
+    "PreToolUse (Read)": {
+      "median_ms": 188.8,
+      "max_ms": 237.2
+    },
+    "PostToolUse (small Bash output)": {
+      "median_ms": 202.0,
+      "max_ms": 210.8
+    },
+    "PostToolUse (large Bash output)": {
+      "median_ms": 278.0,
+      "max_ms": 335.5
+    },
+    "UserPromptSubmit": {
+      "median_ms": 215.0,
+      "max_ms": 253.8
+    },
+    "python interpreter start (reference)": {
+      "median_ms": 70.6,
+      "max_ms": 70.6
+    }
+  },
+  "workload": {
+    "auto": {
+      "tool_output_tokens_without": 91747,
+      "context_tokens_with": 33554,
+      "saved_pct": 63.4,
+      "denied": 2,
+      "replaced": 6,
+      "calls": 18
+    },
+    "eco": {
+      "tool_output_tokens_without": 92675,
+      "context_tokens_with": 20468,
+      "saved_pct": 77.9,
+      "denied": 3,
+      "replaced": 6,
+      "calls": 20
+    }
+  },
+  "fixed_cost": {
+    "off": 0,
+    "lite": 88,
+    "balanced": 117,
+    "eco": 108,
+    "aggressive": 108,
+    "maximum": 109,
+    "development": 117,
+    "debug": 88,
+    "documentation": 0,
+    "security": 88,
+    "research": 88,
+    "architect": 88,
+    "auto": 88
+  },
+  "index": {
+    "files": 12,
+    "symbols": 700,
+    "first_build_ms": 213.6,
+    "incremental_ms": 29.0,
+    "large_file_tokens": 14494,
+    "outline_tokens": 403,
+    "range_read_tokens": 447
+  },
+  "vendor_reported": [
+    {
+      "tool": "Caveman",
+      "claim": "terse voice ~3% shorter than a plain 'answer concisely' baseline; ruleset ~1,160 input tokens",
+      "source": "project README/benchmarks (author-reported)"
+    },
+    {
+      "tool": "RTK",
+      "claim": "60-90% of Bash output bytes on supported commands (bytes/4 estimate)",
+      "source": "project docs (author-reported)"
+    },
+    {
+      "tool": "Context Mode",
+      "claim": "median 99.4% of output bytes on rows >= 10 KB; +2.2% total cost on six short tasks (issue #1426)",
+      "source": "project benchmark and issue tracker (author-reported)"
+    }
+  ]
+}

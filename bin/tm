@@ -1,0 +1,7 @@
+#!/bin/sh
+# TokenMaster CLI launcher (plugin bin/ is on the Bash tool PATH while the plugin is enabled).
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if command -v python3 >/dev/null 2>&1 && python3 -c "import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)" 2>/dev/null; then
+  exec python3 "$ROOT/scripts/tm.py" "$@"
+fi
+exec python "$ROOT/scripts/tm.py" "$@"

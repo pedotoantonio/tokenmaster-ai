@@ -1,0 +1,9 @@
+{
+  "id": "task-planner",
+  "number": 11,
+  "name": "Intelligent Task Planner",
+  "version": "1.0.0",
+  "priority": 55,
+  "events": [],
+  "description": "Compact persistent plans with dependencies and index-backed file suggestions."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "project-memory",
+  "number": 6,
+  "name": "Persistent Project Memory",
+  "version": "1.0.0",
+  "priority": 50,
+  "events": [
+    "SessionStart"
+  ],
+  "description": "Per-project SQLite memory with search, dedupe, versioning, expiry, import/export. Secrets are refused."
+}

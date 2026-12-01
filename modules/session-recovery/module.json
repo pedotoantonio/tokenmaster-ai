@@ -1,0 +1,30 @@
+{
+  "id": "session-recovery",
+  "number": 9,
+  "name": "Smart Session Recovery",
+  "version": "1.0.0",
+  "priority": 45,
+  "events": [
+    "SessionStart",
+    "UserPromptSubmit",
+    "PostToolUse",
+    "PostToolUseFailure",
+    "PreCompact",
+    "Stop",
+    "SessionEnd"
+  ],
+  "description": "Automatic and manual checkpoints; compact resume block after compaction or resume.",
+  "tools": {
+    "PostToolUse": [
+      "Edit",
+      "Write",
+      "MultiEdit",
+      "NotebookEdit",
+      "Bash",
+      "TodoWrite"
+    ],
+    "PostToolUseFailure": [
+      "Bash"
+    ]
+  }
+}

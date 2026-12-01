@@ -1,0 +1,20 @@
+{
+  "id": "intelligent-file-reader",
+  "number": 5,
+  "name": "Intelligent File Reader",
+  "version": "1.0.0",
+  "priority": 25,
+  "events": [
+    "PreToolUse",
+    "PostToolUse"
+  ],
+  "description": "Outline-first reads for very large files and unchanged-file detection; never blocks a read twice.",
+  "tools": {
+    "PreToolUse": [
+      "Read"
+    ],
+    "PostToolUse": [
+      "Read"
+    ]
+  }
+}
